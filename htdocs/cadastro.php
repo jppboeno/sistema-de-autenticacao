@@ -1,25 +1,34 @@
 <?php
+
 include 'conecta.php';
 
-//Verifica se o formulário enviou algo
+// Verifica se o formulário enviou algo
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email_usuario = $_POST['email_usuario'];
     $senha_usuario = $_POST['senha_usuario'];
 
     // Query de inserção
-    $sql = " ";
+    $sql = "INSERT INTO usuarios (email, senha)
+            VALUES (:email_usuario, :senha_usuario)";
+
     $stmt = $pdo->prepare($sql);
-    $stmt->bindParam();
-    $stmt->bindParam();
+
+    $stmt->bindParam(':email_usuario', $email_usuario);
+    $stmt->bindParam(':senha_usuario', $senha_usuario);
 
     try {
         $stmt->execute();
-        header('Location: index.php'); // Redireciona para a página inicial após o cadastro
+
+        header('Location: index.php');
+        exit;
+
     } catch (PDOException $e) {
-        echo "<div class='alert alert-danger'>Erro: " . $e->getMessage() . "</div>";
+        echo "<div class='alert alert-danger'>Erro: "
+             . $e->getMessage() . "</div>";
     }
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="pt-br">
