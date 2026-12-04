@@ -23,3 +23,4 @@ try {
     echo "Erro de conexão com o banco de dados: " . $e->getMessage();
     exit;
 }
+?>
